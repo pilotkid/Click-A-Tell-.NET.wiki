@@ -80,3 +80,12 @@ or you can assign it to a variable and see if it was accepted here
         Console.WriteLine("{0,-16} Message ID: {1}", m.toNumber , m.MessageID);
     }
 
+# Getting a message status from the server
+
+In order to see what the [status of your message](https://archive.clickatell.com/developers/api-docs/message-status-codes/) is through the Click-A-Tel gateway, you can call `MessagesActions.GetMessageStatus(SendMessageStatus)` or `MessagesActions.GetMessageStatus(String MessageID)`
+
+    foreach (SendMessageStatus singlemsg in msgs.Message)
+    {
+        Console.WriteLine(MessagesActions.GetMessageStatus(singlemsg));
+        Console.WriteLine(MessagesActions.GetMessageStatus(singlemsg.MessageID));
+    }
